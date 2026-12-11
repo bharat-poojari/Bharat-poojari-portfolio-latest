@@ -6,6 +6,7 @@ import { site, socials } from "@/content/site";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Effects from "@/components/Effects";
+import AmbientCanvas from "@/components/AmbientCanvas";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
       </head>
       <body>
+        <AmbientCanvas />
         <a href="#main" className="btn btn-primary fixed left-3 top-3 z-[100] -translate-y-24 focus:translate-y-0">Skip to content</a>
         <Header />
         <main id="main" tabIndex={-1}>{children}</main>

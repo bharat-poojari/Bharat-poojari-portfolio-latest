@@ -23,7 +23,9 @@
 }
 
 html { background: var(--bg); -webkit-text-size-adjust: 100%; }
-body { color: var(--text); font-family: var(--font-sans); line-height: 1.65; overflow-x: clip; }
+body { position: relative; isolation: isolate; background: transparent; color: var(--text); font-family: var(--font-sans); line-height: 1.65; overflow-x: clip; }
+header, main, footer { position: relative; z-index: 1; }
+.ambient-canvas { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; opacity: .8; }
 h1, h2, h3 { font-family: var(--font-display); line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance; }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 ::selection { background: var(--violet); color: #0b0b12; }
@@ -66,4 +68,4 @@ dialog::backdrop { background: rgb(3 4 8 / .78); backdrop-filter: blur(6px); }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .reveal-wait { opacity: 1; transform: none; }
 }
-@media print { header, footer, .cursor-ring { display: none !important; } }
+@media print { header, footer, .cursor-ring, .ambient-canvas { display: none !important; } }
