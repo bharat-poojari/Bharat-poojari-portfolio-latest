@@ -25,7 +25,8 @@ describe("SEO metadata", () => {
       url: `${site.url}/projects/offyai`,
     });
     expect(metadata.twitter).toMatchObject({
-      card: "summary_large_image",
+      title: "OffyAI",
+      description: "An AI productivity project.",
     });
   });
 

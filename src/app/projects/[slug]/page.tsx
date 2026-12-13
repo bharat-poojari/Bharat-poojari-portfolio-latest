@@ -15,6 +15,7 @@ import {
 
 import Architecture from "@/components/Architecture";
 import Gallery from "@/components/Gallery";
+import HashDetailsOpener from "@/components/HashDetailsOpener";
 import OnThisPage from "@/components/OnThisPage";
 
 import { getProject, projects, relatedProjects } from "@/content/projects";
@@ -154,25 +155,6 @@ function List({ items }: { items?: string[] }) {
    HASH NAVIGATION
 -------------------------------------------------- */
 
-const openOnHash = `
-(function () {
-  function openTarget() {
-    var id = decodeURIComponent(location.hash.slice(1));
-    if (!id) return;
-
-    var element = document.getElementById(id);
-
-    if (element && element.tagName === "DETAILS") {
-      element.open = true;
-    }
-  }
-
-  window.addEventListener("hashchange", openTarget);
-  window.addEventListener("load", openTarget);
-  openTarget();
-})();
-`;
-
 /* --------------------------------------------------
    CASE STUDY PAGE
 -------------------------------------------------- */
@@ -226,7 +208,7 @@ export default async function CaseStudy({ params }: Props) {
 
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: openOnHash }} />
+      <HashDetailsOpener />
 
       {/* ==================================================
           COMPACT PROJECT HERO
