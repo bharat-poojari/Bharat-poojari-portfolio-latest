@@ -97,9 +97,10 @@ export default function AmbientCanvas() {
       if (!width || !height) return;
       const elapsed = previousTime ? Math.min((time - previousTime) / 16.67, 2) : 1;
       previousTime = time;
-      const base = light ? 20 : 100;
-      const line = light ? 120 : 150;
-      const active = light ? 24 : 245;
+      const line = light ? 229 : 37;
+      const active = light ? 17 : 255;
+      const mesh = line;
+      const accent = "139,92,246";
       const scrollShift = currentScrollShift();
       const density = scene === "converge" ? 0.72 : scene === "terrain" ? 0.82 : scene === "structured" ? 0.94 : 1;
       const count = Math.max(1, Math.round(particles.length * density));
@@ -108,37 +109,23 @@ export default function AmbientCanvas() {
       context.save();
       context.translate(0, scrollShift);
 
-      if (scene === "terrain") {
-        context.lineWidth = 0.7;
-        context.strokeStyle = `rgba(${base},${base},${base},${light ? 0.085 : 0.12})`;
-        for (let row = 0; row < 7; row++) {
-          context.beginPath();
-          for (let x = -20; x <= width + 20; x += 32) {
-            const y = height * (0.18 + row * 0.12)
-              + Math.sin(x * 0.006 + time * 0.00012 + row) * (18 + row * 2)
-              + Math.cos(x * 0.0025 - row) * 14;
-            if (x === -20) context.moveTo(x, y);
-            else context.lineTo(x, y);
+      const meshStep = mobile.matches ? 30 : 26;
+      const meshRowStep = mobile.matches ? 15 : 13;
+      for (let band = 0; band < 3; band++) {
+        const center = height * (0.26 + band * 0.31);
+        for (let row = -2; row <= 2; row++) {
+          for (let x = 0; x <= width; x += meshStep) {
+            const wave = Math.sin(x * 0.008 + time * 0.00014 + band * 1.7 + scrollY * 0.0015) * (13 + band * 3)
+              + Math.cos(x * 0.003 - time * 0.00008 + band) * 9;
+            const y = center + wave + row * meshRowStep;
+            const opacity = (1 - Math.abs(row) * 0.12) * (light ? 0.12 : 0.2);
+            context.beginPath();
+            context.arc(x, y, row === 0 && x % (meshStep * 5) === 0 ? 1.15 : 0.75, 0, Math.PI * 2);
+            context.fillStyle = (x / meshStep + band) % 31 === 0
+              ? `rgba(${accent},${opacity * 1.7})`
+              : `rgba(${mesh},${mesh},${mesh},${opacity})`;
+            context.fill();
           }
-          context.stroke();
-        }
-      }
-
-      if (scene === "flow" || scene === "structured") {
-        const step = mobile.matches ? 72 : 92;
-        context.lineWidth = 0.55;
-        context.strokeStyle = `rgba(${base},${base},${base},${light ? 0.045 : 0.07})`;
-        for (let x = 0; x < width; x += step) {
-          context.beginPath();
-          context.moveTo(x, 0);
-          context.lineTo(x, height);
-          context.stroke();
-        }
-        for (let y = 0; y < height; y += step) {
-          context.beginPath();
-          context.moveTo(0, y);
-          context.lineTo(width, y);
-          context.stroke();
         }
       }
 
@@ -152,7 +139,8 @@ export default function AmbientCanvas() {
             const dy = particle.y - pointerY;
             const distanceToPointer = Math.hypot(dx, dy);
             if (distanceToPointer < 150 && distanceToPointer > 0) {
-              const force = (1 - distanceToPointer / 150) * 0.018 * elapsed;
+              const direction = particle.phase < 0.5 ? -1 : 1;
+              const force = (1 - distanceToPointer / 150) * 0.012 * elapsed * direction;
               particle.vx += (dx / distanceToPointer) * force;
               particle.vy += (dy / distanceToPointer) * force;
             }
@@ -178,7 +166,7 @@ export default function AmbientCanvas() {
           if (distance >= linkDistance) continue;
 
           const cursorNear = pointerActive && Math.hypot((particle.x + other.x) / 2 - pointerX, (particle.y + other.y) / 2 - pointerY) < 125;
-          const opacity = (1 - distance / linkDistance) * (cursorNear ? 0.3 : 0.13);
+          const opacity = (1 - distance / linkDistance) * (cursorNear ? 0.38 : 0.24);
           context.beginPath();
           context.moveTo(particle.x, particle.y);
           context.lineTo(other.x, other.y);
@@ -190,15 +178,21 @@ export default function AmbientCanvas() {
             const progress = (particle.phase + time * 0.000055) % 1;
             context.beginPath();
             context.arc(particle.x + dx * -progress, particle.y + dy * -progress, 1.1, 0, Math.PI * 2);
-            context.fillStyle = `rgba(${active},${active},${active},${light ? 0.42 : 0.5})`;
+            context.fillStyle = `rgba(${accent},${light ? 0.4 : 0.5})`;
             context.fill();
           }
         }
 
         const convergence = scene === "converge" ? Math.max(0.35, 1 - Math.hypot(particle.x - width / 2, particle.y - height / 2) / Math.hypot(width, height)) : 1;
+        if (i % 17 === 0) {
+          context.beginPath();
+          context.arc(particle.x, particle.y, 3.2, 0, Math.PI * 2);
+          context.fillStyle = `rgba(${accent},${light ? 0.12 : 0.2})`;
+          context.fill();
+        }
         context.beginPath();
         context.arc(particle.x, particle.y, i % 11 === 0 ? 1.65 : 1.1, 0, Math.PI * 2);
-        context.fillStyle = `rgba(${base},${base},${base},${(light ? 0.43 : 0.48) * convergence})`;
+        context.fillStyle = `rgba(${i % 11 === 0 ? active : line},${i % 11 === 0 ? active : line},${i % 11 === 0 ? active : line},${(i % 11 === 0 ? 0.72 : light ? 0.52 : 0.6) * convergence})`;
         context.fill();
       }
 
@@ -217,7 +211,10 @@ export default function AmbientCanvas() {
       }
 
       for (let i = ripples.length - 1; i >= 0; i--) {
-        const age = (time - ripples[i].started) / 1100;
+        const age = Math.max(
+          0,
+          Math.min(1, (time - ripples[i].started) / 1100)
+        );
         if (age >= 1) {
           ripples.splice(i, 1);
           continue;

@@ -1,1 +1,126 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#08090d"/><text x="32" y="42" font-family="sans-serif" font-size="30" font-weight="700" text-anchor="middle" fill="#6ea8ff">B</text></svg>
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 128 128"
+     width="128"
+     height="128">
+
+  <defs>
+    <radialGradient id="background" cx="35%" cy="25%" r="90%">
+      <stop offset="0%" stop-color="#243650"/>
+      <stop offset="55%" stop-color="#111d30"/>
+      <stop offset="100%" stop-color="#080d18"/>
+    </radialGradient>
+
+    <linearGradient id="monogram" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0f5ff"/>
+      <stop offset="35%" stop-color="#b9d3f5"/>
+      <stop offset="70%" stop-color="#719fe0"/>
+      <stop offset="100%" stop-color="#d4e4ff"/>
+    </linearGradient>
+
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a8d0ff"/>
+      <stop offset="50%" stop-color="#527fbd"/>
+      <stop offset="100%" stop-color="#a8d0ff"/>
+    </linearGradient>
+
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <clipPath id="circle">
+      <circle cx="64" cy="64" r="63"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#circle)">
+
+    <!-- Deep midnight background -->
+    <circle cx="64" cy="64" r="64" fill="url(#background)"/>
+
+    <!-- Subtle ambient illumination -->
+    <circle cx="64" cy="58" r="39" fill="#79aef4" opacity=".045">
+      <animate attributeName="opacity"
+               values=".025;.09;.025"
+               dur="5s"
+               repeatCount="indefinite"/>
+    </circle>
+
+    <!-- BP monogram -->
+    <g fill="none"
+       stroke="url(#monogram)"
+       stroke-width="7"
+       stroke-linecap="round"
+       stroke-linejoin="round">
+
+      <!-- B -->
+      <path d="
+        M35 34
+        V94
+        M36 35
+        H53
+        C70 35 72 55 54 59
+        H36
+        M36 59
+        H55
+        C76 59 76 91 54 91
+        H36
+      "/>
+
+      <!-- P -->
+      <path d="
+        M68 94
+        V35
+        H83
+        C105 35 105 64 83 64
+        H68
+      "/>
+
+      <animate attributeName="opacity"
+               values=".88;1;.88"
+               dur="4s"
+               repeatCount="indefinite"/>
+    </g>
+
+    <!-- Refined monogram highlight -->
+    <path d="M40 39 V49"
+          stroke="#ffffff"
+          stroke-width="1.2"
+          stroke-linecap="round"
+          opacity=".65">
+      <animate attributeName="opacity"
+               values=".15;.8;.15"
+               dur="3.5s"
+               repeatCount="indefinite"/>
+    </path>
+
+    <!-- Single circular outline -->
+    <circle cx="64" cy="64" r="61.5"
+            fill="none"
+            stroke="#7189a8"
+            stroke-opacity=".35"
+            stroke-width="1.2"/>
+
+    <!-- Animated sapphire highlight on the same outline -->
+    <circle cx="64" cy="64" r="61.5"
+            fill="none"
+            stroke="url(#edge)"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-dasharray="36 350"
+            filter="url(#softGlow)">
+      <animateTransform
+        attributeName="transform"
+        type="rotate"
+        from="0 64 64"
+        to="360 64 64"
+        dur="12s"
+        repeatCount="indefinite"/>
+    </circle>
+
+  </g>
+</svg>

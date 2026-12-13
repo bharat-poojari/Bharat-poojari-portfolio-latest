@@ -9,7 +9,7 @@ export type Entry = { type: string; title: string; href: string; text: string };
 export const index: Entry[] = [
   ...projects.map((p) => ({ type: "Project", title: p.name, href: `/projects/${p.slug}`, text: [p.category, p.tagline, ...p.stack, ...p.features.map((f) => f.name)].join(" ") })),
   ...skills.map((s) => ({ type: "Skill", title: s.name, href: `/skills?skill=${s.id}`, text: [s.category, s.overview, s.purpose].join(" ") })),
-  ...education.map((e) => ({ type: "Education", title: e.degree, href: `/education?level=${e.id}`, text: [e.short, e.institution, e.board, ...e.subjects].join(" ") })),
+  ...education.map((e) => ({ type: "Education", title: e.degree, href: `/education?level=${e.id}`, text: [e.short, e.institution, e.board, ...e.academicProfile.subjects].join(" ") })),
   { type: "Experience", title: `${experience.role}, ${experience.organization}`, href: "/experience", text: experience.chapters.flatMap((c) => c.items).join(" ") },
   ...certifications.map((c) => ({ type: "Certification", title: c.title, href: `/certifications#${c.id}`, text: [c.issuer, c.category, ...c.skills].join(" ") })),
 ];

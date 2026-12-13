@@ -31,10 +31,11 @@ describe("content integrity", () => {
     }
   });
   it("matches the résumé figures", () => {
-    expect(education.map((e) => e.score)).toEqual(["93%", "87.3%", "9.02/10"]);
+    expect(education.map((e) => e.result.value)).toEqual(["93%", "87.3%", "9.02 / 10"]);
   });
   it("keeps marksheet tables consistent with their stated totals", () => {
-    const total = (id: string) => education.find((e) => e.id === id)!.marks!.reduce((n, m) => n + m.obtained, 0);
+    const total = (id: string) =>
+      education.find((e) => e.id === id)!.performance.marks!.reduce((n, m) => n + m.obtained, 0);
     expect(total("sslc")).toBe(586);
     expect(total("puc")).toBe(530);
   });
