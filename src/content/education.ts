@@ -351,7 +351,7 @@ export const education: Education[] = [
       images: [1, 2, 3, 4, 5, 6].map(
         (n) => `/images/docs/BCA-${n}.png`,
       ),
-      download: "/docs/BCA-Marksheet.pdf",
+      download: "/docs/BCA_Marksheet.pdf",
     },
   },
 ];

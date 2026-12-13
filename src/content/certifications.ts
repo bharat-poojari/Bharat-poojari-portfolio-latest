@@ -11,12 +11,15 @@ export type Certification = {
   title: string;
   issuer: string;
   date: string;
-  category: "QA" | "AI" | "Web" | "Networking";
+  category: "QA" | "AI" | "Web" | "Networking" | "Excel";
 
   credentialId?: string;
   enrollmentId?: string;
   verificationId?: string;
   verify?: string;
+  enrollmentDate?: string;
+  duration?: string;
+  grade?: string;
 
   document?: CertificationDocument;
 
@@ -237,5 +240,79 @@ export const certifications: Certification[] = [
 
     relevance:
       "Adds foundational networking knowledge relevant to understanding connected systems and application communication.",
+  },
+
+  // --------------------------------------------------
+  // 6. MIS REPORTING WITH EXCEL
+  // --------------------------------------------------
+  {
+    id: "mis-reporting-with-excel",
+    title: "MIS Reporting with Excel",
+    issuer: "GCI EDU (Gateway to Computer Intelligence)",
+    date: "13 December 2026",
+    category: "Excel",
+
+    credentialId: "GCI-2026-000214",
+    enrollmentDate: "13 December 2026",
+    duration: "8.7 hours",
+    grade: "A+",
+
+    verify: "https://gciedu.in/verify/8BTPAVEE3ZCPE9C3",
+
+    document: {
+      label: "GCI EDU – MIS Reporting with Excel Certificate",
+      images: ["/images/docs/MIS-reporting-with-excel.png"],
+      download: "/docs/MIS-reporting-with-excel.pdf",
+    },
+
+    objectives:
+      "Complete the MIS Reporting with Excel course issued by GCI EDU.",
+
+    topics: ["Management Information Systems (MIS)", "Excel Reporting"],
+
+    skills: ["Microsoft Excel", "MIS Reporting"],
+
+    applications:
+      "Provides a foundation for preparing management information reports using Excel.",
+
+    relevance:
+      "Relevant to roles and tasks involving spreadsheet-based management reporting.",
+  },
+
+  // --------------------------------------------------
+  // 7. EXCEL & SPREADSHEETS ESSENTIALS
+  // --------------------------------------------------
+  {
+    id: "excel-spreadsheets-essentials",
+    title: "Excel & Spreadsheets Essentials",
+    issuer: "GCI EDU (Gateway to Computer Intelligence)",
+    date: "13 December 2026",
+    category: "Excel",
+
+    credentialId: "GCI-2026-000213",
+    enrollmentDate: "13 December 2026",
+    duration: "7 hours",
+    grade: "A+",
+
+    verify: "https://gciedu.in/verify/BFNVMV2LQSMABCA4",
+
+    document: {
+      label: "GCI EDU – Excel & Spreadsheets Essentials Certificate",
+      images: ["/images/docs/Excel-and-spreadsheet-essentails.png"],
+      download: "/docs/Excel-and-spreadsheet-essentails.pdf",
+    },
+
+    objectives:
+      "Complete the Excel & Spreadsheets Essentials course issued by GCI EDU.",
+
+    topics: ["Excel", "Spreadsheets"],
+
+    skills: ["Microsoft Excel", "Spreadsheet Fundamentals"],
+
+    applications:
+      "Provides foundational spreadsheet skills for organizing and working with data in Excel.",
+
+    relevance:
+      "Supports work involving spreadsheet-based data organization and reporting.",
   },
 ];

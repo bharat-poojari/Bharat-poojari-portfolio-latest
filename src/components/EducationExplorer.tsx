@@ -175,7 +175,7 @@ export default function EducationExplorer() {
                 </span>
               </div>
 
-              <h2 className="h2 mt-3 whitespace-nowrap text-base sm:text-xl lg:text-2xl">
+              <h2 className="h2 mt-3 min-w-0 text-base sm:text-xl lg:text-2xl">
   {selected.degree}
 </h2>
 

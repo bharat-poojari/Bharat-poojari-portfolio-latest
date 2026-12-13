@@ -240,11 +240,9 @@ function ProjectsHero() {
 
 function ProjectImagePreview({
   image,
-  projectSlug,
   className = "",
 }: {
   image?: ProjectImage;
-  projectSlug: string;
   className?: string;
 }) {
   if (!image) {
@@ -262,7 +260,6 @@ function ProjectImagePreview({
   return (
     <ProjectPreview
       image={image}
-      projectSlug={projectSlug}
       className={className}
     />
   );
@@ -574,7 +571,6 @@ function FeaturedShowcase({
                 <ProjectImagePreview
                   key={project.slug}
                   image={project.previewImage}
-                  projectSlug={project.slug}
                   className="aspect-video w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.025]"
                 />
 

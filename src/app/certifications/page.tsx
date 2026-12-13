@@ -6,7 +6,7 @@ import { createPageMetadata } from "@/lib/seo";
 export const metadata = createPageMetadata({
   title: "Certifications",
   description:
-    "View Bharat Poojari's certifications in prompt engineering, frontend development, and IoT network specialization.",
+    "View Bharat Poojari's certifications in Excel and MIS reporting, prompt engineering, frontend development, and IoT networking.",
   path: "/certifications",
 });
 

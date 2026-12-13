@@ -102,6 +102,7 @@ const repoImage = (
 
 const repoPreviewImage = (
   repository: string,
+  previewPath: string,
   fallbackPath: string,
   alt: string
 ): ProjectImage => {
@@ -112,11 +113,8 @@ const repoPreviewImage = (
       .join("/")}`;
 
   return {
-    src: encodeGitHubPath("preview.svg"),
-    fallbackSrcs: [
-      encodeGitHubPath("preview.png"),
-      encodeGitHubPath(fallbackPath),
-    ],
+    src: encodeGitHubPath(previewPath),
+    fallbackSrcs: [encodeGitHubPath(fallbackPath)],
     alt,
   };
 };
@@ -337,6 +335,7 @@ export const projects: Project[] = [
     shots: [
       repoPreviewImage(
         "offyai",
+        "public/images/preview.svg",
         "frontend/public/images/offyai.png",
         "OffyAI desktop application screenshot"
       ),
@@ -570,7 +569,8 @@ export const projects: Project[] = [
     shots: [
       repoPreviewImage(
         "Furniqo",
-        "frontend/public/homepage.png",
+        "frontend/public/preview.png",
+        "frontend/public/productpage.png",
         "Furniqo furniture e-commerce homepage"
       ),
       repoImage(
@@ -898,6 +898,7 @@ export const projects: Project[] = [
     shots: [
       repoPreviewImage(
         "drilldeck",
+        "assets/preview.png",
         "assets/drilldeck-social.png",
         "DrillDeck Karnataka exam practice platform social preview"
       ),
@@ -1130,6 +1131,7 @@ export const projects: Project[] = [
     shots: [
       repoPreviewImage(
         "PrimeNews",
+        "public/preview.png",
         "src/screenshots/s1.png",
         "PrimeNews news portal screenshot one"
       ),
@@ -1387,6 +1389,7 @@ export const projects: Project[] = [
     shots: [
       repoPreviewImage(
         "codepolish",
+        "screenshots/preview.png",
         "screenshots/Screenshot.jpg",
         "CodePolish extension screenshot"
       ),
@@ -1664,6 +1667,7 @@ export const projects: Project[] = [
     shots: [
       repoPreviewImage(
         "Bharat-poojari-portfolio-latest",
+        "public/images/preview.png",
         "public/images/bharat.webp",
         "Latest portfolio visual"
       ),

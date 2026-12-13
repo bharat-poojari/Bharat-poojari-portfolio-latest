@@ -2,8 +2,8 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 const routes = ["/", "/about", "/education", "/experience", "/skills", "/projects",
-  "/projects/offyai", "/projects/furniqo", "/projects/primenews", "/projects/codepolish",
-  "/projects/volcanico", "/projects/student-management-system", "/projects/college-website",
+  "/projects/offyai", "/projects/furniqo", "/projects/drilldeck", "/projects/primenews",
+  "/projects/codepolish", "/projects/portfolios",
   "/certifications", "/contact"];
 
 const watch = (page: Page) => {
@@ -44,7 +44,6 @@ for (const width of [320, 390, 768, 1280, 1920]) {
     await page.setViewportSize({ width, height: 800 });
     for (const route of routes) {
       await page.goto(route);
-      await page.waitForLoadState("networkidle");
       const over = await page.evaluate(() => {
         const w = document.documentElement.clientWidth;
         // An element counts if it sticks out and no ancestor clips or scrolls it.
@@ -62,8 +61,8 @@ for (const width of [320, 390, 768, 1280, 1920]) {
 
 test("global search finds a skill and navigates", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Search the portfolio" }).click();
-  await page.getByLabel("Search query").fill("tailwind");
+  await page.getByRole("button", { name: /Search portfolio/ }).click();
+  await page.getByRole("combobox", { name: "Search portfolio" }).fill("tailwind");
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/skills\?skill=tailwind/);
   await expect(page.getByTestId("skill-detail")).toContainText("Tailwind CSS");
@@ -73,9 +72,9 @@ test("Ctrl+K opens search and Escape closes it", async ({ page }) => {
   await page.goto("/about");
   await page.waitForLoadState("networkidle");
   await page.keyboard.press("Control+k");
-  await expect(page.getByRole("dialog", { name: "Search" })).toBeVisible();
+  await expect(page.getByRole("dialog", { name: "Search the portfolio" })).toBeVisible();
   await page.keyboard.press("Escape");
-  await expect(page.getByRole("dialog", { name: "Search" })).toBeHidden();
+  await expect(page.getByRole("dialog", { name: "Search the portfolio" })).toBeHidden();
 });
 
 test("theme choice persists across reloads", async ({ page }) => {
@@ -89,31 +88,31 @@ test("theme choice persists across reloads", async ({ page }) => {
 test("mobile menu navigates and closes", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto("/");
-  await page.getByRole("button", { name: "Menu" }).click();
-  await page.getByRole("navigation", { name: "Mobile" }).getByRole("link", { name: "Experience" }).click();
+  await page.getByRole("button", { name: "Open navigation" }).click();
+  await page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link", { name: "Experience" }).click();
   await expect(page).toHaveURL(/experience/);
-  await expect(page.getByRole("navigation", { name: "Mobile" })).toBeHidden();
+  await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeHidden();
 });
 
 test("academic milestones switch by click and keyboard, with a document viewer", async ({ page }) => {
   await page.goto("/education");
   await expect(page.locator("canvas")).toBeVisible();
   await page.getByRole("tab", { name: /PUC/ }).click();
-  await expect(page.getByRole("tabpanel")).toContainText("87.3%");
+  await expect(page.getByRole("tabpanel")).toContainText("88.33%");
   await page.keyboard.press("ArrowLeft");
-  await expect(page.getByRole("tabpanel")).toContainText("93%");
-  await page.getByRole("button", { name: "View SSLC marks statement" }).click();
-  const dialog = page.getByRole("dialog", { name: "SSLC marks statement" });
+  await expect(page.getByRole("tabpanel")).toContainText("93.76%");
+  await page.getByRole("button", { name: "Open document viewer for SSLC Marks Statement" }).click();
+  const dialog = page.getByRole("dialog", { name: "SSLC Marks Statement document viewer" });
   await dialog.getByRole("button", { name: "Zoom in" }).click();
-  await expect(dialog.getByRole("status")).toHaveText("150%");
-  await dialog.getByRole("button", { name: "Close viewer" }).click();
+  await expect(dialog.getByRole("button", { name: "Reset zoom" })).toHaveText("150%");
+  await dialog.getByRole("button", { name: "Close document viewer" }).click();
   await expect(dialog).toBeHidden();
 });
 
 test("skill comparison and project links work", async ({ page }) => {
   await page.goto("/skills?skill=llamacpp");
   await page.getByLabel("First technology").selectOption("mongodb");
-  await expect(page.getByRole("region", { name: "Compare two technologies" })).toContainText("No public project evidence");
+  await expect(page.getByRole("region", { name: "Compare technologies" })).toContainText("No public project evidence");
   await page.getByTestId("skill-detail").getByRole("link", { name: "OffyAI" }).click();
   await expect(page).toHaveURL(/projects\/offyai/);
 });
@@ -122,7 +121,7 @@ test("resume and documents download", async ({ page, request }) => {
   await page.goto("/");
   const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("link", { name: "Download Resume" }).click()]);
   expect(download.suggestedFilename()).toBe("Bharat_Poojari_Resume.pdf");
-  for (const f of ["bca-marksheet-redacted", "puc-marksheet-redacted", "sslc-marksheet-redacted", "frontend-certificate", "iot-certificate"])
+  for (const f of ["BCA_Marksheet", "PUC_Marksheet", "SSLC_Marksheet", "frontend-certificate", "iot-certificate"])
     expect((await request.get(`/docs/${f}.pdf`)).status(), f).toBe(200);
 });
 
@@ -130,13 +129,16 @@ test("contact form validates, then reports that email is not configured", async 
   await page.goto("/contact");
   await page.waitForLoadState("networkidle");
   await page.getByRole("button", { name: "Send message" }).click();
-  await expect(page.getByText("Enter your full name.")).toBeVisible();
-  await page.getByLabel("Full name").fill("Asha Rao");
-  await page.getByLabel("Email address").fill("asha@example.com");
+  const nameField = page.getByLabel(/Your name/);
+  expect(
+    await nameField.evaluate((element) => (element as HTMLInputElement).validity.valid),
+  ).toBe(false);
+  await page.getByLabel(/Your name/).fill("Asha Rao");
+  await page.getByLabel(/Your email/).fill("asha@example.com");
   await page.getByLabel("Subject").fill("Hello");
-  await page.getByLabel("Message").fill("A message that is long enough.");
+  await page.getByLabel(/Your message/).fill("A message that is long enough.");
   await page.getByRole("button", { name: "Send message" }).click();
-  await expect(page.getByText("The form is not connected yet")).toBeVisible();
+  await expect(page.getByText(/The form is not connected yet/)).toBeVisible();
 });
 
 test("metadata routes, security headers and 404", async ({ request }) => {

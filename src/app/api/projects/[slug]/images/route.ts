@@ -21,6 +21,10 @@ const githubHeaders = {
   "User-Agent": "portfolio-project-image-gallery",
 };
 
+const cacheHeaders = {
+  "Cache-Control": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
+};
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
@@ -164,5 +168,5 @@ export async function GET(_request: Request, { params }: RouteContext) {
   return Response.json({
     images: Array.from(uniqueImages.values()),
     warnings,
-  });
+  }, { headers: cacheHeaders });
 }

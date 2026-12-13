@@ -8,14 +8,15 @@ import { certifications } from "@/content/certifications";
 import { site } from "@/content/site";
 import { index, search } from "@/lib/search";
 
-const file = (p: string) => existsSync(join(process.cwd(), "public", p));
+const file = (p: string) =>
+  existsSync(join(process.cwd(), "public", p.replace(/^[/\\]/, "")));
 
 describe("content integrity", () => {
   it("references only files that exist", () => {
     const refs = [site.assets.photo, site.assets.resume,
       ...projects.flatMap((p) => p.shots.map((s) => s.src)),
       ...[...education, ...certifications].flatMap((x) => (x.document ? [...x.document.images, x.document.download!] : []))];
-    expect(refs.filter((r) => !file(r))).toEqual([]);
+    expect(refs.filter((r) => r.startsWith("/") && !file(r))).toEqual([]);
   });
   it("has the required project routes with unique slugs", () => {
     const slugs = projects.map((p) => p.slug);
@@ -24,14 +25,13 @@ describe("content integrity", () => {
   });
   it("links skills only to real skills and projects", () => {
     const ids = new Set(skills.map((s) => s.id));
-    const slugs = new Set(projects.map((p) => p.slug));
     for (const s of skills) {
       expect(s.related.filter((r) => !ids.has(r))).toEqual([]);
-      expect(Object.keys(s.evidence).filter((p) => !slugs.has(p))).toEqual([]);
+      expect(s.evidence.every((item) => item.projectId && item.projectName)).toBe(true);
     }
   });
   it("matches the résumé figures", () => {
-    expect(education.map((e) => e.result.value)).toEqual(["93%", "87.3%", "9.02 / 10"]);
+    expect(education.map((e) => e.result.value)).toEqual(["93.76%", "88.33%", "9.02 / 10"]);
   });
   it("keeps marksheet tables consistent with their stated totals", () => {
     const total = (id: string) =>

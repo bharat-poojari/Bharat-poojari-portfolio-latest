@@ -101,25 +101,24 @@ export default function ContactPage() {
     setErrorMessage("");
 
     try {
-      const response = await fetch("https://formspree.io/f/xrealqoa", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Accept: "application/json",
         },
-        body: JSON.stringify({
-          ...formData,
-          _subject: "New message from Portfolio Contact Form",
-        }),
+        body: JSON.stringify(formData),
       });
 
-      const result = await response.json();
-
-      if (!response.ok || result.errors) {
-        throw new Error(
-          result.errors?.[0]?.message ||
-            "Unable to send your message. Please try again."
-        );
+      if (!response.ok) {
+        const result: unknown = await response.json();
+        const message =
+          typeof result === "object" &&
+          result !== null &&
+          "error" in result &&
+          typeof result.error === "string"
+            ? result.error
+            : "Unable to send your message. Please try again.";
+        throw new Error(message);
       }
 
       setStatus("success");

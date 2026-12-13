@@ -993,7 +993,7 @@ dialog[open] {
     }
 
     .hero-title {
-        font-size: clamp(2rem, 10vw, 3.1rem);
+        font-size: clamp(1.7rem, 9.5vw, 2.8rem);
     }
 
     .btn {

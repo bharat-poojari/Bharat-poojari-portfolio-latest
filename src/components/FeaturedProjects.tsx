@@ -40,9 +40,7 @@ function ProjectCard({
           {image ? (
             <ProjectPreview
               image={image}
-              projectSlug={project.slug}
               alt={`${project.name} project preview`}
-              loading={index === 0 ? "eager" : "lazy"}
               className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transform-none"
             />
           ) : (

@@ -133,11 +133,12 @@ function Graph({
           : [];
       });
 
-    const projects: GraphNode[] = (skill.evidence ?? []).map((item) => ({
-      key: item.projectId,
-      label: item.projectName || getProjectName(item.projectId),
-      kind: "project" as const,
-    }));
+    const projects: GraphNode[] = (skill.evidence ?? []).flatMap((item) => {
+      const project = getProject(item.projectId);
+      return project
+        ? [{ key: project.slug, label: project.name, kind: "project" as const }]
+        : [];
+    });
 
     const uniqueNodes = new Map<string, GraphNode>();
 
@@ -981,13 +982,19 @@ export default function SkillsExplorer() {
                         "Project implementation evidence is documented."}
                     </p>
 
-                    <Link
-                      href={`/projects/${item.projectId}`}
-                      className="group/link mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue transition-colors hover:text-violet"
-                    >
-                      Explore project
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover/link:translate-x-1" />
-                    </Link>
+                    {getProject(item.projectId) ? (
+                      <Link
+                        href={`/projects/${item.projectId}`}
+                        className="group/link mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue transition-colors hover:text-violet"
+                      >
+                        Explore project
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover/link:translate-x-1" />
+                      </Link>
+                    ) : (
+                      <span className="mt-4 text-xs text-muted">
+                        Project details are not available
+                      </span>
+                    )}
                   </li>
                 );
               })}

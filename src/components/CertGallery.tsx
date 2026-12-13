@@ -45,7 +45,7 @@ import DocViewer from "./DocViewer";
 
 type Certificate = (typeof certifications)[number];
 
-type SortKey = "newest" | "oldest" | "az";
+type SortKey = "listed" | "newest" | "oldest" | "az";
 type ViewMode = "list" | "grid";
 type TabKey = "overview" | "skills" | "impact";
 
@@ -62,6 +62,7 @@ const categories = [
 ];
 
 const sortOptions: { value: SortKey; label: string }[] = [
+  { value: "listed", label: "As listed" },
   { value: "newest", label: "Newest first" },
   { value: "oldest", label: "Oldest first" },
   { value: "az", label: "Title A–Z" },
@@ -529,6 +530,29 @@ function CertCard({
             </div>
           </div>
 
+          {(certificate.enrollmentDate || certificate.duration || certificate.grade) && (
+            <dl className="mt-4 grid grid-cols-2 gap-3 rounded-xl border border-line/70 bg-background/40 p-3.5 text-xs">
+              {certificate.enrollmentDate && (
+                <div>
+                  <dt className="text-[10px] font-bold uppercase tracking-wider text-muted">Date joined</dt>
+                  <dd className="mt-1 font-medium">{certificate.enrollmentDate}</dd>
+                </div>
+              )}
+              {certificate.duration && (
+                <div>
+                  <dt className="text-[10px] font-bold uppercase tracking-wider text-muted">Duration</dt>
+                  <dd className="mt-1 font-medium">{certificate.duration}</dd>
+                </div>
+              )}
+              {certificate.grade && (
+                <div>
+                  <dt className="text-[10px] font-bold uppercase tracking-wider text-muted">Grade</dt>
+                  <dd className="mt-1 font-medium">{certificate.grade}</dd>
+                </div>
+              )}
+            </dl>
+          )}
+
           {certificate.skills.length > 0 && (
             <div className="mt-5">
               <p className="mb-3 text-[10px] font-bold uppercase tracking-wider text-muted">Key skills</p>
@@ -594,7 +618,7 @@ export default function CertGallery() {
 
   const [filter, setFilter] = useState("All");
   const [query, setQuery] = useState("");
-  const [sort, setSort] = useState<SortKey>("newest");
+  const [sort, setSort] = useState<SortKey>("listed");
   const [view, setView] = useState<ViewMode>("list");
 
   const [hydrated, setHydrated] = useState(false);
@@ -663,6 +687,8 @@ export default function CertGallery() {
 
     });
 
+    if (sort === "listed") return list;
+
     return [...list].sort((a, b) => {
 
       if (sort === "az") {
@@ -685,7 +711,7 @@ export default function CertGallery() {
   const resetAll = useCallback(() => {
     setFilter("All");
     setQuery("");
-    setSort("newest");
+    setSort("listed");
   }, []);
 
   /* URL hydration */
@@ -706,7 +732,7 @@ export default function CertGallery() {
 
     const s = p.get("sort");
 
-    if (s === "oldest" || s === "az") {
+    if (s === "newest" || s === "oldest" || s === "az") {
       setSort(s);
     }
 
@@ -734,7 +760,7 @@ export default function CertGallery() {
       p.set("q", query.trim());
     }
 
-    if (sort !== "newest") {
+    if (sort !== "listed") {
       p.set("sort", sort);
     }
 
@@ -1124,7 +1150,7 @@ export default function CertGallery() {
 
         </p>
 
-        {(isFiltered || sort !== "newest") && (
+        {(isFiltered || sort !== "listed") && (
 
           <button
             type="button"

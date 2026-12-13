@@ -549,61 +549,45 @@ export const website = {
    9. STRUCTURED DATA - PERSON & WEBSITE
 ========================================================= */
 
-// Use this object as JSON-LD in the root layout.
-
-export const personJsonLd = {
+export const structuredData = {
   "@context": "https://schema.org",
-  "@type": "Person",
-
-  "@id": `${baseUrl}/#person`,
-
-  name: site.name,
-  givenName: site.firstName,
-  familyName: site.lastName,
-
-  url: baseUrl,
-  image: `${baseUrl}${site.assets.photo}`,
-
-  email: `mailto:${site.contact.email}`,
-
-  jobTitle: site.professionalTitle,
-
-  description: seo.description,
-
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: site.location.city,
-    addressRegion: site.location.state,
-    postalCode: site.location.postalCode,
-    addressCountry: "IN",
-  },
-
-  knowsAbout: [...site.specializations],
-
-  sameAs: socials
-    .filter((social) => social.type === "professional")
-    .map((social) => social.href),
-} as const;
-
-
-export const websiteJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-
-  "@id": `${baseUrl}/#website`,
-
-  name: site.name,
-  alternateName: site.shortName,
-
-  url: baseUrl,
-
-  description: seo.description,
-
-  inLanguage: site.language,
-
-  publisher: {
-    "@id": `${baseUrl}/#person`,
-  },
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${baseUrl}/#person`,
+      name: site.name,
+      alternateName: site.shortName,
+      givenName: site.firstName,
+      familyName: site.lastName,
+      url: baseUrl,
+      image: new URL(site.assets.photo, baseUrl).toString(),
+      email: site.contact.email,
+      telephone: site.contact.phoneInternational,
+      jobTitle: site.professionalTitle,
+      description: seo.description,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: site.location.city,
+        addressRegion: site.location.state,
+        postalCode: site.location.postalCode,
+        addressCountry: "IN",
+      },
+      knowsAbout: [...site.specializations],
+      sameAs: socials.map((social) => social.href),
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${baseUrl}/#website`,
+      name: site.name,
+      alternateName: site.shortName,
+      url: baseUrl,
+      description: seo.description,
+      inLanguage: site.language,
+      publisher: {
+        "@id": `${baseUrl}/#person`,
+      },
+    },
+  ],
 } as const;
 
 

@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import sitemap from "@/app/sitemap";
-import { nav, site } from "@/content/site";
+import robots from "@/app/robots";
+import { nav, site, socials, structuredData } from "@/content/site";
 import { projects } from "@/content/projects";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -23,7 +24,9 @@ describe("SEO metadata", () => {
       type: "article",
       url: `${site.url}/projects/offyai`,
     });
-    expect(metadata.twitter?.card).toBe("summary_large_image");
+    expect(metadata.twitter).toMatchObject({
+      card: "summary_large_image",
+    });
   });
 
   it("lists every navigation and project route once on the canonical host", () => {
@@ -42,5 +45,20 @@ describe("SEO metadata", () => {
         new URL(`/projects/${project.slug}`, site.url).toString()
       );
     }
+  });
+
+  it("publishes the canonical sitemap and profile discovery data", () => {
+    const crawlerRules = robots();
+    const person = structuredData["@graph"].find(
+      (entry) => entry["@type"] === "Person"
+    );
+
+    expect(crawlerRules.sitemap).toBe(`${site.url}/sitemap.xml`);
+    expect(crawlerRules.rules).toMatchObject({
+      allow: "/",
+      disallow: "/api/",
+    });
+    expect(person?.sameAs).toEqual(socials.map((social) => social.href));
+    expect(socials.map((social) => social.id)).toContain("kaggle");
   });
 });

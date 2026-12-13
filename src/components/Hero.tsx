@@ -119,13 +119,13 @@ export default function Hero() {
 
         {/* 3D PORTRAIT */}
 
-        <div className="order-1 relative z-0 mx-auto w-full max-w-[540px] md:order-2 md:translate-x-[-3%] lg:translate-x-[-5%]">
+        <div className="order-2 relative z-0 mx-auto w-full max-w-[540px] md:order-2 md:translate-x-[-3%] lg:translate-x-[-5%]">
           <InteractivePortrait />
         </div>
 
         {/* TEXT CONTENT */}
 
-        <div className="order-2 relative z-10 self-center md:order-1">
+        <div className="order-1 relative z-10 self-center md:order-1">
           <nav aria-label="Breadcrumb" className="mb-5 text-sm text-muted">
             <ol>
               <li aria-current="page">Home</li>
