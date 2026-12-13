@@ -1,29 +1,16 @@
 
-import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import PageHead from "@/components/PageHead";
 import SkillsExplorer from "@/components/SkillsExplorer";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Skills & Technologies",
+export const metadata = createPageMetadata({
+  title: "Technical Skills & Technologies",
   description:
-    "Explore my technical skills, technologies, practical applications, and the projects where I have used them.",
-  alternates: {
-    canonical: "/skills",
-  },
-  openGraph: {
-    title: "Skills & Technologies",
-    description:
-      "Explore the technologies I work with, how they connect, and where I have applied them in projects.",
-    type: "website",
-    url: "/skills",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+    "Explore Bharat Poojari's JavaScript, React, Node.js, testing, and QA skills, with projects and evidence for each technology.",
+  path: "/skills",
+});
 
 function SkillsLoading() {
   return (

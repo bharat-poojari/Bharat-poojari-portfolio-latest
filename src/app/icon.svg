@@ -1,125 +1,191 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Bharat Poojari logo">
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 64 64"
+     width="64"
+     height="64"
+     role="img"
+     aria-label="Bharat Poojari monogram">
+
   <title>Bharat Poojari</title>
 
   <defs>
-    <!-- background -->
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1b1140"/>
-      <stop offset="1" stop-color="#07061a"/>
-    </linearGradient>
-
-    <!-- animated accent gradient (rotates continuously) -->
+    <!-- Refined sapphire gradient -->
     <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#a78bfa"/>
-      <stop offset="0.5" stop-color="#3b82f6"/>
-      <stop offset="1" stop-color="#22d3ee"/>
-      <animateTransform attributeName="gradientTransform" type="rotate"
-        values="0 .5 .5;360 .5 .5" dur="6s" repeatCount="indefinite"/>
+      <stop offset="0%" stop-color="#c4dcff"/>
+      <stop offset="38%" stop-color="#7daeff"/>
+      <stop offset="72%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#c4b5fd"/>
+
+      <animateTransform
+        attributeName="gradientTransform"
+        type="rotate"
+        from="0 .5 .5"
+        to="360 .5 .5"
+        dur="12s"
+        repeatCount="indefinite"/>
     </linearGradient>
 
-    <radialGradient id="aura" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#8b5cf6" stop-opacity=".55"/>
-      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
-    </radialGradient>
-
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="2.2"/>
+    <!-- Soft logo glow -->
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
     </filter>
 
-    <clipPath id="tile">
-      <rect width="64" height="64" rx="16"/>
-    </clipPath>
+    <!-- Subtle ambient glow -->
+    <radialGradient id="aura">
+      <stop offset="0%" stop-color="#659bff" stop-opacity=".22"/>
+      <stop offset="100%" stop-color="#659bff" stop-opacity="0"/>
+    </radialGradient>
 
-    <!-- four-point sparkle -->
-    <path id="spark" d="M0-3C.5-.8.8-.5 3 0 .8.5.5.8 0 3-.5.8-.8.5-3 0-.8-.5-.5-.8 0-3Z"/>
+    <path id="spark"
+          d="M0 -2.5 L.65 -.65 L2.5 0 L.65 .65 L0 2.5 L-.65 .65 L-2.5 0 L-.65 -.65 Z"/>
   </defs>
 
-  <g clip-path="url(#tile)">
-    <!-- tile -->
-    <rect width="64" height="64" fill="url(#bg)"/>
+  <!-- Ambient light, transparent canvas -->
+  <circle cx="32" cy="32" r="24" fill="url(#aura)">
+    <animate attributeName="opacity"
+             values=".35;.8;.35"
+             dur="4s"
+             repeatCount="indefinite"/>
+  </circle>
 
-    <!-- breathing aura -->
-    <circle cx="32" cy="32" r="30" fill="url(#aura)">
-      <animate attributeName="r" values="24;32;24" dur="4s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values=".6;1;.6" dur="4s" repeatCount="indefinite"/>
-    </circle>
+  <!-- Single circular orbit -->
+  <circle cx="32" cy="32" r="27"
+          fill="none"
+          stroke="url(#accent)"
+          stroke-width="1.15"
+          stroke-linecap="round"
+          stroke-dasharray="82 88"
+          opacity=".8">
+    <animateTransform
+      attributeName="transform"
+      type="rotate"
+      from="0 32 32"
+      to="360 32 32"
+      dur="18s"
+      repeatCount="indefinite"/>
+  </circle>
 
-    <!-- outer dashed ring (clockwise) -->
-    <circle cx="32" cy="32" r="27" fill="none" stroke="url(#accent)" stroke-width="1.4"
-            stroke-linecap="round" stroke-dasharray="3 5" opacity=".75">
-      <animateTransform attributeName="transform" type="rotate"
-        values="0 32 32;360 32 32" dur="14s" repeatCount="indefinite"/>
-    </circle>
+  <!-- Fine secondary orbit detail -->
+  <path d="M13.5 45.5 A24 24 0 0 1 50.5 18.5"
+        fill="none"
+        stroke="#8bbaff"
+        stroke-width=".65"
+        stroke-linecap="round"
+        opacity=".3"/>
 
-    <!-- inner arc ring (counter-clockwise) -->
-    <circle cx="32" cy="32" r="23" fill="none" stroke="url(#accent)" stroke-width="1.2"
-            stroke-linecap="round" stroke-dasharray="26 18" opacity=".55">
-      <animateTransform attributeName="transform" type="rotate"
-        values="360 32 32;0 32 32" dur="9s" repeatCount="indefinite"/>
-    </circle>
+  <!-- B monogram glow -->
+  <path
+    d="M22 16 V48
+       M22 16 H33
+       A8 8 0 0 1 33 32
+       H22
+       M22 32 H36
+       A8 8 0 0 1 36 48
+       H22"
+    fill="none"
+    stroke="url(#accent)"
+    stroke-width="7"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    filter="url(#glow)"
+    opacity=".4"/>
 
-    <!-- B glow (pulsing, same draw animation) -->
-    <path d="M22 16V48M22 16H33A8 8 0 0 1 33 32H22M22 32H36A8 8 0 0 1 36 48H22"
-          pathLength="100" fill="none" stroke="url(#accent)" stroke-width="8"
-          stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"
-          stroke-dasharray="100">
-      <animate attributeName="stroke-dashoffset" values="0;0;100;0"
-        keyTimes="0;.6;.72;1" dur="6s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values=".35;.8;.35" dur="2.5s" repeatCount="indefinite"/>
-    </path>
+  <!-- Main B monogram -->
+  <path
+    d="M22 16 V48
+       M22 16 H33
+       A8 8 0 0 1 33 32
+       H22
+       M22 32 H36
+       A8 8 0 0 1 36 48
+       H22"
+    pathLength="100"
+    fill="none"
+    stroke="url(#accent)"
+    stroke-width="4.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-dasharray="100"
+    stroke-dashoffset="0">
 
-    <!-- B letter: erases, then redraws itself in a loop -->
-    <path d="M22 16V48M22 16H33A8 8 0 0 1 33 32H22M22 32H36A8 8 0 0 1 36 48H22"
-          pathLength="100" fill="none" stroke="url(#accent)" stroke-width="5"
-          stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="100">
-      <animate attributeName="stroke-dashoffset" values="0;0;100;0"
-        keyTimes="0;.6;.72;1" dur="6s" repeatCount="indefinite"/>
-    </path>
+    <animate
+      attributeName="stroke-dashoffset"
+      values="100;0;0"
+      keyTimes="0;.28;1"
+      dur="5s"
+      repeatCount="indefinite"/>
 
-    <!-- highlight stroke on the B spine -->
-    <path d="M22 18V46" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".35"/>
+    <animate
+      attributeName="opacity"
+      values=".75;1;1"
+      dur="5s"
+      repeatCount="indefinite"/>
+  </path>
 
-    <!-- orbiting spark -->
-    <circle r="2" fill="#fff">
-      <animateMotion dur="4s" repeatCount="indefinite"
-        path="M32 5A27 27 0 1 1 31.99 5Z"/>
-      <animate attributeName="opacity" values="1;.4;1" dur="1s" repeatCount="indefinite"/>
-    </circle>
-    <circle r="4.5" fill="#22d3ee" opacity=".35" filter="url(#glow)">
-      <animateMotion dur="4s" repeatCount="indefinite"
-        path="M32 5A27 27 0 1 1 31.99 5Z"/>
-    </circle>
+  <!-- Subtle inner highlight -->
+  <path d="M22 19 V28"
+        fill="none"
+        stroke="#ffffff"
+        stroke-width=".8"
+        stroke-linecap="round"
+        opacity=".55">
+    <animate attributeName="opacity"
+             values=".2;.7;.2"
+             dur="3.5s"
+             repeatCount="indefinite"/>
+  </path>
 
-    <!-- twinkling sparkles -->
-    <use href="#spark" x="50" y="14" fill="#fff">
-      <animateTransform attributeName="transform" type="scale" additive="sum"
-        values="0;1;0" dur="2.4s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;1;0" dur="2.4s" repeatCount="indefinite"/>
-    </use>
-    <use href="#spark" x="13" y="50" fill="#a78bfa">
-      <animate attributeName="opacity" values="0;1;0" dur="3s" begin="1s" repeatCount="indefinite"/>
-    </use>
-    <use href="#spark" x="52" y="48" fill="#22d3ee">
-      <animate attributeName="opacity" values="0;1;0" dur="2.8s" begin=".6s" repeatCount="indefinite"/>
-    </use>
+  <!-- Orbiting light -->
+  <g>
+    <circle cx="0" cy="0" r="1.5"
+            fill="#ffffff"
+            filter="url(#glow)"/>
 
-    <!-- light sweep across the tile -->
-    <g>
-      <animateTransform attributeName="transform" type="translate"
-        values="-40 0;120 0;120 0" keyTimes="0;.3;1" dur="6s" repeatCount="indefinite"/>
-      <rect x="0" y="-10" width="12" height="90" fill="#fff" opacity=".16"
-            transform="skewX(-20)"/>
-    </g>
+    <circle cx="0" cy="0" r="3"
+            fill="#7daeff"
+            opacity=".2"/>
+
+    <animateMotion
+      dur="9s"
+      repeatCount="indefinite"
+      path="M32 5 A27 27 0 1 1 31.99 5"/>
   </g>
 
-  <!-- glass border -->
-  <rect x=".75" y=".75" width="62.5" height="62.5" rx="15.25" fill="none"
-        stroke="#fff" stroke-opacity=".14" stroke-width="1.5"/>
+  <!-- Minimal sparkle -->
+  <use href="#spark" x="49" y="14" fill="#dbeafe">
+    <animate attributeName="opacity"
+             values="0;.9;0"
+             dur="3.5s"
+             repeatCount="indefinite"/>
+    <animateTransform
+      attributeName="transform"
+      type="scale"
+      values=".5;1.15;.5"
+      dur="3.5s"
+      repeatCount="indefinite"/>
+  </use>
 
-  <!-- respect reduced-motion preferences -->
+  <use href="#spark" x="13" y="48" fill="#a5b4fc">
+    <animate attributeName="opacity"
+             values="0;.8;0"
+             dur="4s"
+             begin="1.2s"
+             repeatCount="indefinite"/>
+  </use>
+
+  <!-- Accessibility: disable motion when requested -->
   <style>
     @media (prefers-reduced-motion: reduce) {
-      * { animation: none !important; }
+      animate,
+      animateTransform,
+      animateMotion {
+        display: none;
+      }
     }
   </style>
+
 </svg>

@@ -12,7 +12,7 @@ const file = (p: string) => existsSync(join(process.cwd(), "public", p));
 
 describe("content integrity", () => {
   it("references only files that exist", () => {
-    const refs = [site.photo, site.resume,
+    const refs = [site.assets.photo, site.assets.resume,
       ...projects.flatMap((p) => p.shots.map((s) => s.src)),
       ...[...education, ...certifications].flatMap((x) => (x.document ? [...x.document.images, x.document.download!] : []))];
     expect(refs.filter((r) => !file(r))).toEqual([]);

@@ -1,17 +1,14 @@
 
-import type { Metadata } from "next";
-
 import PageHead from "@/components/PageHead";
 import CertGallery from "@/components/CertGallery";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Certifications",
   description:
-    "Explore my certifications in Prompt Engineering, Frontend Development, and IoT Network Specialization.",
-  alternates: {
-    canonical: "/certifications",
-  },
-};
+    "View Bharat Poojari's certifications in prompt engineering, frontend development, and IoT network specialization.",
+  path: "/certifications",
+});
 
 export default function CertificationsPage() {
   return (

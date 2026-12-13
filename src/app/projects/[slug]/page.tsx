@@ -19,6 +19,7 @@ import OnThisPage from "@/components/OnThisPage";
 
 import { getProject, projects, relatedProjects } from "@/content/projects";
 import { skills } from "@/content/skills";
+import { createPageMetadata } from "@/lib/seo";
 
 type Props = {
   params: Promise<{
@@ -58,21 +59,19 @@ export async function generateMetadata({
   if (!project) {
     return {
       title: "Project Not Found",
+      robots: {
+        index: false,
+        follow: false,
+      },
     };
   }
 
-  return {
+  return createPageMetadata({
     title: project.name,
     description: project.tagline,
-    alternates: {
-      canonical: `/projects/${project.slug}`,
-    },
-    openGraph: {
-      title: project.name,
-      description: project.tagline,
-      type: "article",
-    },
-  };
+    path: `/projects/${project.slug}`,
+    type: "article",
+  });
 }
 
 /* --------------------------------------------------

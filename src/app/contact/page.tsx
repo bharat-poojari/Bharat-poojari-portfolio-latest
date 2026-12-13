@@ -323,7 +323,7 @@ export default function ContactPage() {
                       key={name}
                       href={href}
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel="me noopener noreferrer"
                       aria-label={`Visit my ${name} profile`}
                       className="inline-flex items-center gap-2 rounded-xl border border-line bg-background/60 px-4 py-2.5 text-sm font-semibold transition-all hover:-translate-y-0.5 hover:border-violet/40 hover:bg-violet/10 hover:text-violet"
                     >

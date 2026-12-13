@@ -268,7 +268,7 @@ export default function Hero() {
                     className={contactLinkClass}
                     href={social.href}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="me noopener noreferrer"
                     aria-label={`${social.label} (opens in a new tab)`}
                   >
                     <SocialIcon id={social.id} />

@@ -7,6 +7,7 @@ import { useCallback } from "react";
 import {
   faGithub,
   faInstagram,
+  faKaggle,
   faLinkedin,
 } from "@fortawesome/free-brands-svg-icons";
 import type { IconDefinition } from "@fortawesome/fontawesome-common-types";
@@ -23,6 +24,7 @@ import { nav, site, socials } from "@/content/site";
 const socialIcons: Record<(typeof socials)[number]["id"], IconDefinition> = {
   github: faGithub,
   linkedin: faLinkedin,
+  kaggle: faKaggle,
   instagram: faInstagram,
 };
 
@@ -226,7 +228,7 @@ export default function Footer() {
                     <a
                       href={social.href}
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel="me noopener noreferrer"
                       aria-label={`${social.label} (opens in a new tab)`}
                       className="group inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-3.5 py-2.5 text-sm font-medium text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:bg-surface-2 hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                     >

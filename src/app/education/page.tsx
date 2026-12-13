@@ -1,32 +1,16 @@
 
-import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import PageHead from "@/components/PageHead";
 import EducationExplorer from "@/components/EducationExplorer";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Education | Academic Journey",
+export const metadata = createPageMetadata({
+  title: "Education & Academic Journey",
   description:
     "Explore my BCA, PUC, and SSLC qualifications, academic achievements, marks, and supporting documents.",
-
-  alternates: {
-    canonical: "/education",
-  },
-
-  openGraph: {
-    title: "Education | Academic Journey",
-    description:
-      "Explore my academic qualifications, achievements, and educational milestones.",
-    type: "website",
-    url: "/education",
-  },
-
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+  path: "/education",
+});
 
 function EducationLoading() {
   return (

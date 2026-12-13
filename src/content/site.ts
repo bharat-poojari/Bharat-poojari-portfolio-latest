@@ -48,7 +48,7 @@ export const site = {
     logo: "/images/logo.webp",
     photo: "/images/bharat.webp",
     resume: "/docs/Bharat_Poojari_Resume.pdf",
-    favicon: "/favicon.ico",
+    favicon: "/icon.svg",
   },
 
   careerObjective:
@@ -261,6 +261,15 @@ export const socials = [
     href: "https://linkedin.com/in/bharat-poojari-397618359",
     type: "professional",
     description: "Professional profile and career information.",
+  },
+
+  {
+    id: "kaggle",
+    label: "Kaggle",
+    username: "bharatpoojari03",
+    href: "https://www.kaggle.com/bharatpoojari03",
+    type: "professional",
+    description: "Data science and machine learning projects.",
   },
 
   {

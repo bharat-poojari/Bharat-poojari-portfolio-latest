@@ -1,5 +1,4 @@
 
-import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -16,15 +15,14 @@ import {
 
 import Reveal from "@/components/Reveal";
 import { site } from "@/content/site";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "About",
   description:
     "Discover Bharat Chandru Poojari's journey, engineering mindset, projects and ambitions.",
-  alternates: {
-    canonical: "/about",
-  },
-};
+  path: "/about",
+});
 
 const professionalSummary =
   "BCA graduate with a foundation in programming, web development and software engineering. Experienced in building and deploying web applications using JavaScript, React.js and Node.js, with practical exposure to AI-assisted development, testing, debugging and application improvement.";

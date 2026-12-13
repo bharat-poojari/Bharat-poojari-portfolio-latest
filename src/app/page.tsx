@@ -18,6 +18,14 @@ import { experience } from "@/content/experience";
 import { categories, skills } from "@/content/skills";
 import { certifications } from "@/content/certifications";
 import { evolution } from "@/content/site";
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata = createPageMetadata({
+  title: "Frontend Developer & QA Portfolio",
+  description:
+    "Explore Bharat Poojari's frontend projects, React and Node.js skills, QA experience, education, and certifications.",
+  path: "/",
+});
 
 // --------------------------------------------------
 // SECTION HEADING

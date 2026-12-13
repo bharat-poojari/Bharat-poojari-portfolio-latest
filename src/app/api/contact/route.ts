@@ -170,7 +170,7 @@ async function sendEmail(data: {
         "Portfolio <onboarding@resend.dev>",
 
       to: [
-        process.env.CONTACT_TO_EMAIL || site.email,
+        process.env.CONTACT_TO_EMAIL || site.contact.email,
       ],
 
       reply_to: data.email,
@@ -311,7 +311,7 @@ export async function POST(request: Request) {
 
   if (!process.env.RESEND_API_KEY) {
     return reply(503, {
-      error: `The form is not connected yet. Please email ${site.email}.`,
+      error: `The form is not connected yet. Please email ${site.contact.email}.`,
     });
   }
 
@@ -327,7 +327,7 @@ export async function POST(request: Request) {
 
     if (!sent) {
       return reply(502, {
-        error: `Your message could not be sent. Please email ${site.email}.`,
+        error: `Your message could not be sent. Please email ${site.contact.email}.`,
       });
     }
 
@@ -343,7 +343,7 @@ export async function POST(request: Request) {
     );
 
     return reply(502, {
-      error: `Your message could not be sent. Please email ${site.email}.`,
+      error: `Your message could not be sent. Please email ${site.contact.email}.`,
     });
   }
 }

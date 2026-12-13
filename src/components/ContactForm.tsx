@@ -78,7 +78,7 @@ export default function ContactForm() {
       data.name,
     ].join("\n");
 
-    return `mailto:${site.email}?subject=${encodeURIComponent(
+    return `mailto:${site.contact.email}?subject=${encodeURIComponent(
       data.subject
     )}&body=${encodeURIComponent(body)}`;
   }

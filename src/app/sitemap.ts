@@ -1,22 +1,19 @@
 
 import type { MetadataRoute } from "next";
-import { nav } from "@/content/site";
+import { nav, site } from "@/content/site";
 import { projects } from "@/content/projects";
 
-const SITE_URL = "https://bharat-poojari.vercel.app";
-
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Normalize URLs and remove duplicates.
   const toAbsoluteUrl = (path: string) =>
-    new URL(path, SITE_URL).toString();
+    new URL(path, site.url).toString();
 
-  // Only include actual pages, not in-page anchors or external links.
   const navPages = nav
     .map((item) => item.href)
     .filter(
       (href) =>
         href.startsWith("/") &&
         !href.startsWith("//") &&
+        href !== "/" &&
         !href.startsWith("/#") &&
         !href.includes("#")
     );
@@ -43,7 +40,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 
-  // Ensure every URL appears only once.
   return Array.from(
     new Map(urls.map((item) => [item.url, item])).values()
   );
