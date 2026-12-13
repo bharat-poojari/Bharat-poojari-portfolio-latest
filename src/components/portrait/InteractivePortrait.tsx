@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { useCallback, useRef, useState, type ReactNode } from "react";
 import { Hand } from "lucide-react";
 
@@ -42,12 +43,13 @@ function Fallback({ children, posterSrc }: { children: ReactNode; posterSrc?: st
         // eslint-disable-next-line @next/next/no-img-element
         <img src={posterSrc} alt="Bharat Poojari" className="h-[78%] max-h-[420px] w-auto rounded-3xl object-cover opacity-95" />
       ) : (
-        <div
-          aria-hidden="true"
-          className="flex size-32 items-center justify-center rounded-full border border-line bg-gradient-to-br from-blue/25 to-violet/25 text-3xl font-bold tracking-tight text-text"
-        >
-          BP
-        </div>
+        <Image
+          src="/icon.svg"
+          alt=""
+          width={128}
+          height={128}
+          className="size-32 rounded-full object-contain"
+        />
       )}
       {children}
     </div>

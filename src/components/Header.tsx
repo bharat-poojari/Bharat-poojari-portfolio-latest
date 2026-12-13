@@ -417,7 +417,7 @@ export default function Header() {
                 alt=""
                 width={36}
                 height={36}
-                priority
+                preload
                 className="size-9 rounded-full object-contain"
               />
             </span>

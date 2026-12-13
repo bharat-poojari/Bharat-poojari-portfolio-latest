@@ -1,6 +1,7 @@
 
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useCallback } from "react";
 import {
@@ -82,8 +83,15 @@ export default function Footer() {
             <Link
               href="/"
               aria-label={`${site.name} - Home`}
-              className="group inline-flex items-center gap-2 text-2xl font-bold tracking-tight text-text transition-opacity duration-200 hover:opacity-75"
+              className="group inline-flex items-center gap-3 text-2xl font-bold tracking-tight text-text transition-opacity duration-200 hover:opacity-75"
             >
+              <Image
+                src="/icon.svg"
+                alt=""
+                width={36}
+                height={36}
+                className="size-9 shrink-0 rounded-full object-contain"
+              />
               {site.name}
 
               <ArrowUpRight
