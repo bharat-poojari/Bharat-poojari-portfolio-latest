@@ -118,17 +118,7 @@ export default function InteractivePortrait({
 
       {status === "ready" && chips.length > 0 && <FloatingChips chips={chips} reducedMotion={reducedMotion} />}
 
-      {/* Discoverability + keyboard/AT access to the wave. */}
-      <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap">
-        <button
-          type="button"
-          onClick={wave}
-          className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-line/60 bg-surface/50 px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.16em] text-muted backdrop-blur-md transition-colors hover:border-blue/50 hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
-        >
-          <Hand size={12} aria-hidden="true" />
-          Wave hello
-        </button>
-      </div>
+      
     </div>
   );
 }

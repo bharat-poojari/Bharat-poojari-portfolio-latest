@@ -15,10 +15,13 @@ type RepositoryImageResult = {
   warning?: string;
 };
 
-const githubHeaders = {
+const githubHeaders: HeadersInit = {
   Accept: "application/vnd.github+json",
   "X-GitHub-Api-Version": "2022-11-28",
   "User-Agent": "portfolio-project-image-gallery",
+  ...(process.env.GITHUB_TOKEN
+    ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` }
+    : {}),
 };
 
 const cacheHeaders = {

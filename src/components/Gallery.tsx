@@ -67,7 +67,12 @@ export default function Gallery({ name, slug, shots }: GalleryProps) {
 
         const repositoryImages = payload.images.filter(isShot);
         if (repositoryImages.length > 0) {
-          setDisplayShots(repositoryImages);
+          const mergedImages = new Map(
+            [...shots, ...repositoryImages].map((shot) => [shot.src, shot])
+          );
+          setDisplayShots(Array.from(mergedImages.values()));
+          setActiveIndex(0);
+          setImageFailed(false);
         }
 
         if (

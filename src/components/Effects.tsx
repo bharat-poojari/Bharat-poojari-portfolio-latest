@@ -103,6 +103,7 @@ export default function AmbientCanvas() {
     let width = 0;
     let height = 0;
     let frame = 0;
+    let scrollTimer: ReturnType<typeof setTimeout> | undefined;
     let previousTime = 0;
 
     let scrollY = window.scrollY;
@@ -576,20 +577,52 @@ export default function AmbientCanvas() {
 
     const onScroll = () => {
       scrollY = window.scrollY;
-      updateScene();
+      cancelAnimationFrame(frame);
+      frame = 0;
+
+      if (scrollTimer) clearTimeout(scrollTimer);
+
+      scrollTimer = setTimeout(() => {
+        scrollTimer = undefined;
+        updateScene();
+        previousTime = 0;
+
+        if (document.hidden) return;
+
+        if (reducedMotion.matches) {
+          draw(performance.now(), true);
+        } else {
+          frame = requestAnimationFrame(draw);
+        }
+      }, 120);
     };
 
     const onVisibility = () => {
       cancelAnimationFrame(frame);
+      frame = 0;
+
+      if (scrollTimer) {
+        clearTimeout(scrollTimer);
+        scrollTimer = undefined;
+      }
+
       previousTime = 0;
 
       if (!document.hidden && !reducedMotion.matches) {
+        updateScene();
         frame = requestAnimationFrame(draw);
       }
     };
 
     const onMotionChange = () => {
       cancelAnimationFrame(frame);
+      frame = 0;
+
+      if (scrollTimer) {
+        clearTimeout(scrollTimer);
+        scrollTimer = undefined;
+      }
+
       previousTime = 0;
 
       if (reducedMotion.matches) {
@@ -638,6 +671,7 @@ export default function AmbientCanvas() {
 
     return () => {
       cancelAnimationFrame(frame);
+      if (scrollTimer) clearTimeout(scrollTimer);
 
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onPointerMove);

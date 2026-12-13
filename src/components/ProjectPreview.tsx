@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
+import { useEffect, useState } from "react";
 import type { ProjectImage } from "@/content/projects";
 
 export default function ProjectPreview({
@@ -17,17 +16,35 @@ export default function ProjectPreview({
 }) {
   const [src, setSrc] = useState(image.src);
   const [fallbackIndex, setFallbackIndex] = useState(0);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setSrc(image.src);
+    setFallbackIndex(0);
+    setFailed(false);
+  }, [image]);
+
+  if (failed) {
+    return (
+      <div
+        role="img"
+        aria-label={alt || "Project preview unavailable"}
+        className={`grid place-items-center bg-surface-2 text-muted ${className}`}
+      />
+    );
+  }
 
   return (
-    <Image
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
       src={src}
-      fill
-      sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw"
       onError={() => {
         const fallback = image.fallbackSrcs?.[fallbackIndex];
         if (fallback) {
           setFallbackIndex((current) => current + 1);
           setSrc(fallback);
+        } else {
+          setFailed(true);
         }
       }}
       alt={alt}
